@@ -8,23 +8,25 @@ import com.example.notesappmvvm.navigation.screens.AddScreen
 import com.example.notesappmvvm.navigation.screens.MainScreen
 import com.example.notesappmvvm.navigation.screens.NoteScreen
 import com.example.notesappmvvm.navigation.screens.StartScreen
+import com.example.notesappmvvm.navigation.viewmodel.NoteViewModel
 
 sealed class NavRoute(val route: String){
     object Start: NavRoute("start_screen")
     object Main: NavRoute("main_screen")
     object Add: NavRoute("add_screen")
+
     object Note: NavRoute("note_screen")
 }
 
 @Composable
-fun NotesNavHost() {
+fun NotesNavHost(viewModel: NoteViewModel) {
     val navController = rememberNavController()
 
     NavHost(navController = navController, startDestination = NavRoute.Start.route){
-        composable ( NavRoute.Start.route ) { StartScreen(navController = navController) }
-        composable ( NavRoute.Main.route ) { MainScreen(navController = navController) }
-        composable ( NavRoute.Add.route ) { AddScreen(navController = navController) }
-        composable ( NavRoute.Note.route ) { NoteScreen(navController = navController) }
+        composable ( NavRoute.Start.route ) { StartScreen(navController = navController, viewModel = viewModel) }
+        composable ( NavRoute.Main.route ) { MainScreen(navController = navController, viewModel = viewModel) }
+        composable ( NavRoute.Add.route ) { AddScreen(navController = navController, viewModel = viewModel) }
+        composable ( NavRoute.Note.route ) { NoteScreen(navController = navController, viewModel = viewModel) }
     }
 
 }

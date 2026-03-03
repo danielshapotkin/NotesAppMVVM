@@ -11,15 +11,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
 import com.example.notesappmvvm.navigation.NavRoute
+import com.example.notesappmvvm.navigation.viewmodel.NoteViewModel
 import com.example.notesappmvvm.ui.theme.NotesAppMVVMTheme
 
 @Composable
-fun StartScreen(navController: NavHostController) {
+fun StartScreen(navController: NavHostController, viewModel: NoteViewModel) {
 
     Scaffold(
         modifier = Modifier.fillMaxSize()
@@ -64,6 +65,9 @@ fun StartScreen(navController: NavHostController) {
 @Composable
 fun PrevStartScreen() {
     NotesAppMVVMTheme {
-        StartScreen(navController = rememberNavController())
+        val context = LocalContext.current
+
+
+       // StartScreen(navController = rememberNavController(), viewModel)
     }
 }
